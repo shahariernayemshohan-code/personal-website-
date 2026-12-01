@@ -41,6 +41,22 @@
 
 /* Center-out halftone reveal on hero image */
 .hero-image-frame{position:relative;overflow:hidden}.hero-image-frame .hero-image{opacity:0;transition:opacity .55s ease}.hero-image-frame.halftone-ready .hero-image{opacity:1}.hero-halftone{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;opacity:1;transition:opacity .65s ease}.hero-halftone.done{opacity:0}@media(prefers-reduced-motion:reduce){.hero-image-frame .hero-image{opacity:1!important;transition:none}.hero-halftone{display:none}}
+
+/* Complete Solar System interlude */
+.solar-section{display:grid;grid-template-columns:minmax(220px,.7fr) minmax(0,1.3fr);align-items:center;gap:clamp(24px,5vw,76px);padding:clamp(64px,8vw,112px) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden}
+.solar-heading{max-width:390px}.solar-kicker{color:var(--walnut2);font-size:8px;font-weight:600;letter-spacing:.2em}.solar-heading h2{margin:20px 0 22px;font:500 clamp(3.6rem,6vw,6.3rem)/.84 var(--serif);letter-spacing:-.055em}.solar-heading h2 em{color:var(--walnut2);font-weight:500}.solar-heading p{max-width:300px;color:var(--muted);font-size:.78rem;line-height:1.9}
+.solar-visual{min-width:0;display:grid;justify-items:center;gap:18px}.solar-system{position:relative;width:min(100%,620px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(118,84,61,.09),transparent 66%)}
+.solar-sun{position:absolute;z-index:2;top:50%;left:50%;width:7.5%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 35%,#f3dfb8,#b98a54 62%,#76543d);box-shadow:0 0 22px rgba(189,152,116,.32),0 0 70px rgba(189,152,116,.12);display:grid;place-items:center}
+.solar-sun span{position:absolute;top:125%;color:var(--muted);font:600 7px var(--sans);letter-spacing:.14em}
+.solar-orbit{position:absolute;top:50%;left:50%;width:var(--orbit);height:var(--orbit);border:1px solid rgba(201,194,183,.17);border-radius:50%;transform:translate(-50%,-50%);animation:solar-revolve var(--speed) linear infinite}
+.solar-planet{position:absolute;top:50%;left:100%;display:block;width:var(--size);height:var(--size);border-radius:50%;transform:translate(-50%,-50%);background:var(--planet);box-shadow:0 0 12px color-mix(in srgb,var(--planet),transparent 62%)}
+.solar-planet b{position:absolute;inset:28% -55%;border:1px solid rgba(201,177,145,.7);border-radius:50%;transform:rotate(-18deg)}
+.mercury{--orbit:18%;--speed:7s;--size:5px;--planet:#aaa49a}.venus{--orbit:29%;--speed:11s;--size:8px;--planet:#c7a77d}.earth{--orbit:40%;--speed:16s;--size:9px;--planet:#8c9d9a}.earth .solar-planet b{inset:0;border:0;background:linear-gradient(120deg,transparent 40%,#b3b08c 41% 58%,transparent 59%)}.mars{--orbit:51%;--speed:22s;--size:7px;--planet:#b8795d}.jupiter{--orbit:65%;--speed:34s;--size:17px;--planet:#b89b7c}.saturn{--orbit:78%;--speed:46s;--size:14px;--planet:#c6b08b}.uranus{--orbit:90%;--speed:60s;--size:10px;--planet:#9fb8b5}.neptune{--orbit:100%;--speed:74s;--size:10px;--planet:#718da8}
+.solar-labels{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;color:var(--muted);font-size:7px;letter-spacing:.1em;text-transform:uppercase}.solar-labels span:first-child{color:var(--walnut2)}
+@keyframes solar-revolve{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+@media(max-width:760px){.solar-section{grid-template-columns:1fr;gap:28px;padding:58px 0}.solar-heading{max-width:100%}.solar-heading h2{font-size:clamp(3.8rem,13vw,5.4rem)}.solar-system{width:min(100%,520px)}.solar-labels{gap:8px 12px}.solar-labels span{font-size:6px}}
+@media(prefers-reduced-motion:reduce){.solar-orbit{animation:none}}
+
 </style>
 </head>
 <body>
@@ -49,7 +65,23 @@
 <header class="topbar"><div class="nav-inner"><a class="wordmark" href="#home" aria-label="Shohan home">SHOHAN<span>.</span></a><nav class="nav" aria-label="Main navigation"><a href="#about">About</a><a href="#selected">Places &amp; Stories</a><a href="#archive">Archive</a><a href="#contact">Contact</a></nav><a class="nav-cta" href="mailto:shahariernayemshohan@gmail.com" target="_blank" rel="noopener noreferrer">Say hello</a></div></header>
 <section class="hero" id="home" aria-label="Introduction"><figure class="hero-visual"><div class="hero-image-frame"><img class="hero-image" src="./bakal-1.JPG" alt="Bakal photograph from Shohan’s personal archive" fetchpriority="high"></div><p class="hero-image-bio">Curious by nature, drawn to new places and little details.</p><figcaption class="hero-caption"><span>Field notes · Personal archive</span><span>01 / Signature frame</span></figcaption></figure><div class="hero-under"><div class="availability"><span class="status-dot"></span>Based in Bangladesh <i>·</i> UTC +6</div><div class="hero-actions"><a class="btn" href="#selected">Explore places &amp; stories</a></div></div></section>
 
-<section class="orbit-section" id="orbit" aria-label="Earth orbit"><div class="orbit-copy"><span class="orbit-kicker">02 — EARTH · ORBIT</span><h2>A small planet,<br>in constant <em>motion.</em></h2><p>One slow orbit, tracing the quiet movement of the earth through space — and then it comes to rest, suspended in place.</p><div class="orbit-status"><span class="orbit-percent">100<small>%</small></span><span class="orbit-status-label">ORBIT COMPLETE</span><span class="orbit-settle"><i></i> ORBIT · SETTLED</span></div></div><div class="orbit-scene" aria-hidden="true"><div class="orbit-planet"><div class="orbit-planet-texture"></div></div><div class="orbit-track"><span class="orbit-satellite"></span></div><span class="orbit-star orbit-star-one"></span><span class="orbit-star orbit-star-two"></span><span class="orbit-star orbit-star-three"></span></div></section>
+<section class="solar-section" id="solar-system" aria-label="The Solar System">
+  <div class="solar-heading"><span class="solar-kicker">02 — OUR PLACE IN SPACE</span><h2>Eight worlds.<br><em>One sun.</em></h2><p>A quiet portrait of our solar neighbourhood, moving at its own pace.</p></div>
+  <div class="solar-visual" role="img" aria-label="Animated model showing the Sun and all eight planets orbiting it">
+    <div class="solar-system">
+      <div class="solar-sun"><span>SUN</span></div>
+      <div class="solar-orbit mercury"><i class="solar-planet"></i></div>
+      <div class="solar-orbit venus"><i class="solar-planet"></i></div>
+      <div class="solar-orbit earth"><i class="solar-planet"><b></b></i></div>
+      <div class="solar-orbit mars"><i class="solar-planet"></i></div>
+      <div class="solar-orbit jupiter"><i class="solar-planet"></i></div>
+      <div class="solar-orbit saturn"><i class="solar-planet"><b></b></i></div>
+      <div class="solar-orbit uranus"><i class="solar-planet"></i></div>
+      <div class="solar-orbit neptune"><i class="solar-planet"></i></div>
+    </div>
+    <div class="solar-labels"><span>☉ Sun</span><span>01 Mercury</span><span>02 Venus</span><span>03 Earth</span><span>04 Mars</span><span>05 Jupiter</span><span>06 Saturn</span><span>07 Uranus</span><span>08 Neptune</span></div>
+  </div>
+</section>
 <section class="section philosophy-section" id="about"><div class="philosophy-sticky"><div class="section-kicker">01 — A personal perspective</div><h2>Stay curious.<br><em>Notice more.</em></h2><p class="philosophy-note">A way of seeing, not a finished point of view.</p></div><div class="philosophy-copy"><p class="philosophy-lead">I'm interested in how things work, but just as curious about everything beyond a screen.</p><p>I enjoy discovering new places, noticing small details and capturing moments through photography. Technology keeps me curious; travel broadens my perspective.</p><p>I'm still discovering what matters to me.</p><div class="interest-list"><div><span>01</span><b>Technology</b><small>Tools, ideas and what comes next</small></div><div><span>02</span><b>Travel</b><small>New landscapes and perspectives</small></div><div><span>03</span><b>Photography</b><small>Stories told through a frame</small></div><div><span>04</span><b>Growth</b><small>Curiosity and lifelong learning</small></div></div></div></section>
 <section class="section selected-section" id="selected"><div class="section-head"><div><div class="section-kicker">02 — Places &amp; Stories</div><h2>Somewhere, remembered.</h2></div><p class="section-note">A small selection from journeys near and far. Each frame is a note from a place that stayed with me.</p></div><div class="project-grid">
 <article class="project project-wide"><a class="project-image" href="#archive" aria-label="Explore Bandarban photographs"><img src="./bakal-1.JPG" alt="Bakal photograph" loading="lazy" decoding="async"><span class="project-open">View archive</span></a><div class="project-meta"><span class="project-index">01</span><span class="category-tag tag-gold">Landscape</span></div><h3>Bandarban</h3><p>Quiet scale, open horizons and a different sense of distance.</p></article>
