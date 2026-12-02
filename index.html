@@ -35,7 +35,40 @@
 @media(max-width:390px){:root{--gutter:17px}.nav a{font-size:7px}.wordmark{font-size:.59rem}.nav-cta{font-size:7px;padding-inline:8px}.hero-visual{height:430px}.hero-copy h1{font-size:3.9rem}.interest-list>div{grid-template-columns:22px minmax(82px,.72fr) 1fr}.interest-list b{font-size:1.2rem}.interest-list small{font-size:.65rem}.project-grid{gap:28px 10px}.project h3{font-size:1.72rem}.project p{font-size:.62rem}.archive-grid{gap:21px 10px}.social-name{font-size:1.03rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
-  </style>
+  
+/* Minimal editorial type scale */
+body{font-size:14px}
+.hero-copy h1,.hero-eyebrow{font-size:clamp(3.6rem,6vw,5.8rem);line-height:.88;letter-spacing:-.055em}
+.hero-image-bio{font-size:clamp(1rem,1.25vw,1.2rem);line-height:1.55}
+h2{font-size:clamp(3rem,5.2vw,5.2rem);line-height:.9;letter-spacing:-.05em}
+.philosophy-sticky h2{font-size:clamp(3.3rem,5.4vw,5.5rem)}
+.philosophy-copy .philosophy-lead{font-size:clamp(1.8rem,2.8vw,2.8rem);line-height:1.12}
+.philosophy-copy p{font-size:.88rem}
+.interest-list b{font-size:1.45rem}
+.project h3{font-size:clamp(2rem,3.4vw,3.4rem);line-height:.96}
+.archive-item figcaption b{font-size:1.25rem}
+.contact-intro h2{font-size:clamp(3.7rem,6.4vw,6.2rem);line-height:.88}
+.social-name{font-size:1.3rem}
+@media(max-width:760px){
+  .hero-copy h1{font-size:clamp(3.35rem,11vw,4.6rem)}
+  .hero-image-bio{font-size:1.02rem}
+  h2{font-size:clamp(3rem,10vw,4.3rem)}
+  .philosophy-sticky h2{font-size:clamp(3.2rem,10.5vw,4.5rem)}
+  .philosophy-copy .philosophy-lead{font-size:clamp(1.75rem,6vw,2.35rem)}
+  .project h3{font-size:clamp(1.65rem,5.2vw,2.15rem)}
+  .archive-item figcaption b{font-size:1.08rem}
+  .contact-intro h2{font-size:clamp(3.3rem,10.5vw,4.8rem)}
+  .social-name{font-size:1.08rem}
+}
+@media(max-width:390px){
+  .hero-copy h1{font-size:3.25rem}
+  h2{font-size:2.9rem}
+  .philosophy-sticky h2{font-size:3.1rem}
+  .project h3{font-size:1.58rem}
+  .contact-intro h2{font-size:3.15rem}
+}
+
+</style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
