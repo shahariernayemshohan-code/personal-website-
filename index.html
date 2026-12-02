@@ -129,12 +129,6 @@ filters.forEach(btn=>btn.addEventListener("click",()=>{filters.forEach(b=>{const
 if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver"in window){const reveal=document.querySelectorAll(".section-head,.project,.archive-item,.philosophy-copy,.philosophy-sticky,.social,.contact-main");reveal.forEach((el,i)=>{el.classList.add("reveal");el.style.transitionDelay=(i%3)*55+"ms";});const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target);}}),{threshold:.1,rootMargin:"0px 0px -30px 0px"});reveal.forEach(el=>observer.observe(el));}
 
 
-/* Keep the numeric portrait legible while preserving a faint photographic base. */
-.hero-image-frame:after{z-index:1;pointer-events:none}
-.hero-ascii{z-index:2!important}
-.hero-image{opacity:.18!important;animation:none!important}
-.hero-image-bio,.hero-caption{z-index:3}
-
 /* Numeric portrait reveal: build the actual hero photograph from binary glyphs. */
 (()=>{
   const frame=document.querySelector('.hero-image-frame');
