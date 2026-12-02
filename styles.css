@@ -605,3 +605,45 @@ header.topbar .nav a{
   .hero-under{margin-top:14px!important;margin-bottom:12px!important;min-height:0!important}
   .philosophy-section{gap:18px!important}
 }
+
+
+/* Final compact Liquid Glass navigation: no heavy lower shadow */
+header.topbar{
+  width:fit-content!important;
+  max-width:calc(100vw - 48px)!important;
+  padding:1px!important;
+  border-width:1px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.17)!important;
+  filter:none!important;
+}
+header.topbar .nav-inner{
+  min-height:0!important;
+  gap:0!important;
+  padding:0!important;
+}
+header.topbar .wordmark,
+header.topbar .nav-cta{display:none!important}
+header.topbar .nav{
+  gap:0!important;
+  margin:0!important;
+  padding:0!important;
+}
+header.topbar .nav a{
+  min-height:26px!important;
+  padding:4px 8px!important;
+  font-size:6.5px!important;
+  line-height:1!important;
+  letter-spacing:.025em!important;
+}
+@media(max-width:760px){
+  header.topbar{
+    max-width:calc(100vw - 56px)!important;
+    padding:1px!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.17)!important;
+  }
+  header.topbar .nav a{
+    min-height:24px!important;
+    padding:4px 6px!important;
+    font-size:6px!important;
+  }
+}
