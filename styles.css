@@ -435,3 +435,18 @@ img{height:auto}
 @media(max-width:760px){
   .topbar{background:rgba(14,13,12,.36);backdrop-filter:blur(7px) saturate(118%);-webkit-backdrop-filter:blur(7px) saturate(118%)}
 }
+
+
+/* Final visibility lock: dock must never fade during scrolling */
+header.topbar,header.topbar.nav-hidden,header.topbar:focus-within{
+  opacity:1!important;
+  visibility:visible!important;
+  pointer-events:auto!important;
+  transform:translateX(-50%)!important;
+  transition:none!important;
+  background:rgba(12,11,10,.88)!important;
+  backdrop-filter:blur(18px) saturate(125%)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(125%)!important;
+  border-color:rgba(242,238,230,.22)!important;
+  box-shadow:0 6px 22px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.12)!important
+}
