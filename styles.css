@@ -417,3 +417,21 @@ img{height:auto}
   .topbar{width:calc(100% - 40px)}
   .nav a{font-size:7px}
 }
+
+
+/* Always-visible, clearer glass navigation */
+.topbar{
+  transform:translateX(-50%);opacity:1;pointer-events:auto;
+  background:rgba(14,13,12,.38);
+  border-color:rgba(242,238,230,.19);
+  box-shadow:0 5px 20px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.13);
+  backdrop-filter:blur(7px) saturate(118%);
+  -webkit-backdrop-filter:blur(7px) saturate(118%);
+  transition:background .25s ease,border-color .25s ease
+}
+.topbar:before{display:none}
+.topbar.nav-hidden{transform:translateX(-50%);opacity:1;pointer-events:auto}
+.topbar:focus-within{transform:translateX(-50%);opacity:1}
+@media(max-width:760px){
+  .topbar{background:rgba(14,13,12,.36);backdrop-filter:blur(7px) saturate(118%);-webkit-backdrop-filter:blur(7px) saturate(118%)}
+}
