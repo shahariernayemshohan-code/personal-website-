@@ -62,6 +62,12 @@
 @media(max-width:760px){.solar-section{grid-template-columns:1fr;gap:28px;padding:58px 0}.solar-heading{max-width:100%}.solar-heading h2{font-size:clamp(3.8rem,13vw,5.4rem)}.solar-system{width:min(100%,520px)}.solar-labels{gap:8px 12px}.solar-labels span{font-size:6px}}
 @media(prefers-reduced-motion:reduce){.solar-orbit{animation:none}}
 
+
+/* Numeric hero: keep the photo beneath the animated digit portrait. */
+.hero-image-frame:after{z-index:1!important}
+.hero-ascii{position:absolute!important;inset:0!important;z-index:2!important;width:100%!important;height:100%!important;pointer-events:none!important;display:block!important}
+.hero-image{opacity:.16!important;animation:none!important}
+.hero-image-bio,.hero-caption{z-index:3!important}
 </style>
 </head>
 <body>
@@ -129,89 +135,81 @@ if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches&&"Intersection
 .hero-image{opacity:.18!important;animation:none!important}
 .hero-image-bio,.hero-caption{z-index:3}
 
-/* ASCII portrait reveal: character-mapped photo, radial centre-out build, persistent scanlines */
-(()=> {
+/* Numeric portrait reveal: build the actual hero photograph from binary glyphs. */
+(()=>{
   const frame=document.querySelector('.hero-image-frame');
-  const img=frame?.querySelector('.hero-image');
-  if(!frame||!img||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const img=frame&&frame.querySelector('.hero-image');
+  if(!frame||!img)return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const canvas=document.createElement('canvas');
   canvas.className='hero-ascii';
   frame.appendChild(canvas);
   const ctx=canvas.getContext('2d');
-  const art=document.createElement('canvas');
-  const artCtx=art.getContext('2d',{willReadFrequently:true});
-  if(!ctx||!artCtx){canvas.remove();return;}
-  let width=0,height=0,dpr=1,raf=0,startedAt=0,resizeObserver;
-  const palette='0101101001011010';
-  const revealDuration=1850;
-  function renderPortrait(){
-    width=frame.clientWidth;height=frame.clientHeight;
-    if(!width||!height||!img.naturalWidth)return;
-    dpr=Math.min(window.devicePixelRatio||1,1.6);
-    canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
-    canvas.style.width=width+'px';canvas.style.height=height+'px';
-    art.width=canvas.width;art.height=canvas.height;
+  if(!ctx){canvas.remove();img.style.opacity='1';return;}
+  let raf=0,observer=null,resizeTimer=0;
+  const duration=2600;
+  function build(){
+    const w=frame.clientWidth,h=frame.clientHeight;
+    if(!w||!h||!img.naturalWidth){img.style.opacity='1';return;}
+    const dpr=Math.min(window.devicePixelRatio||1,2);
+    canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+    canvas.style.width=w+'px';canvas.style.height=h+'px';
+    const cell=w<700?6:7.2;
+    const cols=Math.ceil(w/cell),rows=Math.ceil(h/cell);
     const sample=document.createElement('canvas');
-    const sampleCtx=sample.getContext('2d',{willReadFrequently:true});
-    const cell=width<700?5.2:6.2;
-    const cols=Math.ceil(width/cell),rows=Math.ceil(height/cell);
     sample.width=cols;sample.height=rows;
-    const coverScale=Math.max(cols/img.naturalWidth,rows/img.naturalHeight);
-    const sourceWidth=cols/coverScale,sourceHeight=rows/coverScale;
-    const objectX=width<700?.58:.5,objectY=width<700?.5:.48;
-    const sourceX=(img.naturalWidth-sourceWidth)*objectX;
-    const sourceY=(img.naturalHeight-sourceHeight)*objectY;
-    sampleCtx.drawImage(img,sourceX,sourceY,sourceWidth,sourceHeight,0,0,cols,rows);
-    const pixels=sampleCtx.getImageData(0,0,cols,rows).data;
-    artCtx.setTransform(dpr,0,0,dpr,0,0);
-    artCtx.fillStyle='#050505';artCtx.fillRect(0,0,width,height);
-    artCtx.textAlign='center';artCtx.textBaseline='middle';
-    artCtx.font=(cell*1.08)+'px "Courier New",monospace';
+    const s=sample.getContext('2d',{willReadFrequently:true});
+    if(!s){img.style.opacity='1';canvas.remove();return;}
+    const scale=Math.max(w/img.naturalWidth,h/img.naturalHeight);
+    const sw=w/scale,sh=h/scale;
+    const ox=w<700?.58:.5,oy=.48;
+    s.drawImage(img,(img.naturalWidth-sw)*ox,(img.naturalHeight-sh)*oy,sw,sh,0,0,cols,rows);
+    const px=s.getImageData(0,0,cols,rows).data;
+    const art=document.createElement('canvas');art.width=canvas.width;art.height=canvas.height;
+    const a=art.getContext('2d');
+    a.scale(dpr,dpr);a.fillStyle='#050505';a.fillRect(0,0,w,h);
+    a.textAlign='center';a.textBaseline='middle';
+    a.font='600 '+(cell*1.18)+'px "Courier New",monospace';
     for(let y=0;y<rows;y++){
       for(let x=0;x<cols;x++){
-        const k=(y*cols+x)*4;
-        const red=pixels[k],green=pixels[k+1],blue=pixels[k+2];
-        const lum=red*.2126+green*.7152+blue*.0722;
-        const index=Math.min(palette.length-1,Math.floor(lum/256*palette.length));
-        const glyph=palette[index];
-        if(glyph===' ')continue;
-        const lift=lum<70?0.92:1.28;
-        artCtx.fillStyle='rgba('+Math.min(255,Math.round(red*lift))+','+Math.min(255,Math.round(green*lift))+','+Math.min(255,Math.round(blue*lift))+',0.96)';
-        artCtx.fillText(glyph,(x+.5)*cell,(y+.52)*cell);
+        const i=(y*cols+x)*4;
+        const lum=px[i]*.2126+px[i+1]*.7152+px[i+2]*.0722;
+        const threshold=((x*7+y*11)%5)/5;
+        const glyph=(lum/255)>threshold?'1':'0';
+        const brightness=Math.round(80+lum*.68);
+        a.fillStyle='rgba('+brightness+','+Math.round(brightness*.96)+','+Math.round(brightness*.88)+','+(0.42+lum/255*.58)+')';
+        a.fillText(glyph,(x+.5)*cell,(y+.5)*cell);
       }
     }
-    /* Fine CRT scanlines remain visible after the reveal. */
-    artCtx.fillStyle='rgba(0,0,0,.22)';
-    for(let y=1;y<height;y+=2.6)artCtx.fillRect(0,y,width,.72);
-    artCtx.fillStyle='rgba(238,224,202,.035)';
-    for(let y=0;y<height;y+=7)artCtx.fillRect(0,y,width,.35);
-    canvas.classList.add('is-building');
-    startedAt=performance.now();
+    a.fillStyle='rgba(0,0,0,.22)';
+    for(let y=1;y<h;y+=3)a.fillRect(0,y,w,.7);
+    a.fillStyle='rgba(240,228,210,.045)';
+    for(let y=0;y<h;y+=8)a.fillRect(0,y,w,.4);
     cancelAnimationFrame(raf);
-    raf=requestAnimationFrame(animate);
+    const started=performance.now();
+    function frameStep(now){
+      const p=Math.min(1,(now-started)/duration);
+      const eased=1-Math.pow(1-p,2.1);
+      const radius=Math.max(2,Math.hypot(w/2,h/2)*eased);
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      ctx.clearRect(0,0,w,h);
+      ctx.save();ctx.beginPath();ctx.arc(w/2,h/2,radius,0,Math.PI*2);ctx.clip();
+      ctx.drawImage(art,0,0,art.width,art.height,0,0,w,h);
+      ctx.restore();
+      if(p<1)raf=requestAnimationFrame(frameStep);
+      else canvas.classList.add('is-complete');
+    }
+    canvas.classList.remove('is-complete');
+    raf=requestAnimationFrame(frameStep);
   }
-  function animate(now){
-    const elapsed=now-startedAt;
-    const progress=Math.min(1,elapsed/revealDuration);
-    const eased=1-Math.pow(1-progress,2.25);
-    const radius=Math.hypot(width/2,height/2)*eased;
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-    ctx.clearRect(0,0,width,height);
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(width/2,height/2,radius+12,0,Math.PI*2);
-    ctx.clip();
-    ctx.drawImage(art,0,0,art.width,art.height,0,0,width,height);
-    ctx.restore();
-    if(progress<1){raf=requestAnimationFrame(animate);}
-    else{canvas.classList.remove('is-building');canvas.classList.add('is-complete');}
-  }
-  const begin=()=>{if(!frame.dataset.asciiStarted){frame.dataset.asciiStarted='1';renderPortrait();}};
-  if(img.complete&&img.naturalWidth)begin();else img.addEventListener('load',begin,{once:true});
+  function start(){if(!img.naturalWidth){img.style.opacity='1';return;}build();}
+  if(img.complete&&img.naturalWidth)start();
+  else if(typeof img.decode==='function')img.decode().then(start).catch(()=>{img.style.opacity='1';});
+  else img.addEventListener('load',start,{once:true});
   if('ResizeObserver'in window){
-    resizeObserver=new ResizeObserver(()=>{if(frame.dataset.asciiStarted){cancelAnimationFrame(raf);renderPortrait();}});
-    resizeObserver.observe(frame);
-  }else window.addEventListener('resize',()=>{if(frame.dataset.asciiStarted){cancelAnimationFrame(raf);renderPortrait();}},{passive:true});
+    observer=new ResizeObserver(()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(build,120);});
+    observer.observe(frame);
+  }else window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(build,150);},{passive:true});
 })();
 </script>
 </body>
