@@ -161,6 +161,91 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 @media(max-width:360px){.nav a{font-size:7px;padding-inline:1px}}
 @media(prefers-reduced-motion:reduce){.topbar:before{animation:none}}
 
+
+
+/* Complete typography calibration — restrained editorial hierarchy */
+body{font-size:14px;line-height:1.7}
+.section-kicker{
+  display:block;margin:0 0 18px;color:var(--walnut-light);
+  font:600 .62rem/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase
+}
+.hero-eyebrow{font:600 .64rem/1.4 var(--sans);letter-spacing:.16em}
+.hero-copy h1{font-size:clamp(3.4rem,5.8vw,5.4rem);line-height:.9}
+.hero-image-bio{font-size:clamp(1rem,1.2vw,1.15rem)}
+h2{font-size:clamp(2.8rem,4.8vw,4.8rem);line-height:.94}
+.section-note,.contact-intro p{font-size:.78rem;line-height:1.8}
+.philosophy-sticky h2{font-size:clamp(3rem,5vw,4.8rem)}
+.philosophy-note{font-size:1.05rem}
+.philosophy-copy .philosophy-lead{font-size:clamp(1.65rem,2.5vw,2.45rem);line-height:1.12}
+.philosophy-copy p{font-size:.88rem;line-height:1.85}
+.interest-list b{font-size:1.45rem}
+.interest-list small{font-size:.76rem}
+.project h3{font-size:clamp(1.8rem,3.1vw,3rem)}
+.project p{font-size:.76rem}
+.project-meta .project-index,.category-tag{font-size:.58rem}
+.archive-item figcaption b{font-size:1.15rem}
+.archive-item figcaption span,.archive-count{font-size:.56rem}
+.filter-pill,.shuffle-button{font-size:.58rem}
+.contact-intro h2{font-size:clamp(3.2rem,5.8vw,5.4rem);line-height:.92}
+.contact-email{font-size:clamp(1.05rem,1.6vw,1.35rem)}
+.social-name{font-size:1.2rem}
+.social-handle{font-size:.6rem}
+footer{font-size:.52rem}
+@media(max-width:760px){
+  body{font-size:13px;line-height:1.68}
+  .hero-eyebrow{font-size:.58rem}
+  .hero-copy h1{font-size:clamp(2.9rem,9.5vw,3.8rem);line-height:.92}
+  .hero-image-bio{font-size:.98rem;line-height:1.5}
+  .hero-caption{font-size:.78rem}
+  .section{padding:54px 0}
+  .section-kicker{margin-bottom:13px;font-size:.57rem;letter-spacing:.14em}
+  h2{font-size:clamp(2.45rem,8vw,3.25rem);line-height:.96}
+  .section-head{margin-bottom:24px}
+  .section-note{margin-top:14px;font-size:.72rem;line-height:1.75}
+  .philosophy-section{gap:22px}
+  .philosophy-sticky h2{font-size:clamp(2.75rem,8.7vw,3.5rem);line-height:.96}
+  .philosophy-note{margin-top:10px;font-size:.92rem}
+  .philosophy-copy .philosophy-lead{font-size:clamp(1.45rem,4.8vw,1.85rem);line-height:1.16}
+  .philosophy-copy p{font-size:.8rem;line-height:1.8}
+  .interest-list{margin-top:26px}
+  .interest-list>div{grid-template-columns:24px minmax(90px,.7fr) 1fr;gap:8px;padding:13px 0}
+  .interest-list span{font-size:.56rem}
+  .interest-list b{font-size:1.2rem}
+  .interest-list small{font-size:.66rem;line-height:1.45}
+  .project-grid{gap:28px 13px}
+  .project h3{font-size:clamp(1.45rem,4.8vw,1.85rem);line-height:1}
+  .project p{font-size:.68rem;line-height:1.65}
+  .project-meta{margin-top:9px}
+  .project-index,.category-tag{font-size:.52rem}
+  .archive-section .section-head{margin-bottom:20px}
+  .archive-count{font-size:.54rem}
+  .filter-pill,.shuffle-button{font-size:.52rem;min-height:30px}
+  .archive-grid{gap:22px 11px}
+  .archive-item figcaption{gap:5px;padding-top:9px}
+  .archive-item figcaption span{font-size:.5rem}
+  .archive-item figcaption b{font-size:1rem;line-height:1.1}
+  .contact-section{padding-bottom:44px}
+  .contact-intro{margin:14px 0 25px}
+  .contact-intro h2{font-size:clamp(2.8rem,9vw,3.7rem);line-height:.94}
+  .contact-intro p{margin-top:15px;font-size:.72rem;line-height:1.75}
+  .contact-email{font-size:1.02rem}
+  .social{min-height:76px}
+  .social-name{font-size:1.02rem}
+  .social-handle{font-size:.54rem}
+  footer{font-size:.48rem;line-height:1.5}
+}
+@media(max-width:390px){
+  .hero-copy h1{font-size:2.8rem}
+  h2{font-size:2.35rem}
+  .philosophy-sticky h2{font-size:2.65rem}
+  .philosophy-copy .philosophy-lead{font-size:1.4rem}
+  .interest-list b{font-size:1.1rem}
+  .interest-list small{font-size:.62rem}
+  .project h3{font-size:1.38rem}
+  .contact-intro h2{font-size:2.7rem}
+  .social-name{font-size:.96rem}
+}
+
 </style>
 </head>
 <body>
