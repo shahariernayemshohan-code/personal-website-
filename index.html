@@ -152,7 +152,12 @@ if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches&&"Intersection
     const cell=width<700?5.2:6.2;
     const cols=Math.ceil(width/cell),rows=Math.ceil(height/cell);
     sample.width=cols;sample.height=rows;
-    sampleCtx.drawImage(img,0,0,cols,rows);
+    const coverScale=Math.max(cols/img.naturalWidth,rows/img.naturalHeight);
+    const sourceWidth=cols/coverScale,sourceHeight=rows/coverScale;
+    const objectX=width<700?.58:.5,objectY=width<700?.5:.48;
+    const sourceX=(img.naturalWidth-sourceWidth)*objectX;
+    const sourceY=(img.naturalHeight-sourceHeight)*objectY;
+    sampleCtx.drawImage(img,sourceX,sourceY,sourceWidth,sourceHeight,0,0,cols,rows);
     const pixels=sampleCtx.getImageData(0,0,cols,rows).data;
     artCtx.setTransform(dpr,0,0,dpr,0,0);
     artCtx.fillStyle='#050505';artCtx.fillRect(0,0,width,height);
