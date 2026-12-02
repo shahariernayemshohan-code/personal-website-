@@ -285,13 +285,47 @@ footer{font-size:.52rem}
 }
 @media(max-width:360px){.topbar{width:calc(100% - 40px)}.nav a{font-size:7px;padding-inline:1px}}
 
+
+
+/* Hero: complete introduction and metadata above the signature photograph */
+.hero-editorial{
+  display:flex;flex-direction:column;align-items:stretch;gap:0;
+  max-width:var(--max);margin:0 auto
+}
+.hero-copy{width:100%;max-width:none;align-items:flex-start;padding:clamp(24px,4vw,48px) 0 18px}
+.hero-eyebrow{margin:0 0 18px;font:600 .66rem/1.4 var(--sans);letter-spacing:.17em;color:var(--walnut-light)}
+.hero-copy h1{margin:0 0 12px;font-size:clamp(3.6rem,7vw,6rem);line-height:.88}
+.hero-image-bio{max-width:620px;font-size:clamp(1.05rem,1.5vw,1.35rem);line-height:1.45}
+.hero-under{order:2;min-height:58px;margin:0 0 20px;padding:0;max-width:none}
+.hero-visual{order:3;width:100%;height:clamp(430px,66vw,820px);min-height:0;max-height:none}
+@media(max-width:760px){
+  .hero{padding:14px var(--gutter) 20px}
+  .hero-editorial{display:flex;flex-direction:column;gap:0}
+  .hero-copy{order:1;padding:22px 0 15px}
+  .hero-eyebrow{margin:0 0 15px;font-size:.58rem;letter-spacing:.15em}
+  .hero-copy h1{margin:0 0 10px;font-size:clamp(3.15rem,10.5vw,4.2rem);line-height:.91}
+  .hero-image-bio{max-width:390px;font-size:.98rem;line-height:1.5}
+  .hero-under{order:2;display:flex;align-items:center;flex-wrap:wrap;gap:12px;min-height:0;margin:22px 0 18px}
+  .availability{font-size:7px;letter-spacing:.09em}
+  .hero-actions .btn{min-height:34px;padding:0 12px;font-size:7px;letter-spacing:.07em}
+  .hero-visual{order:3;width:100%;height:clamp(390px,112vw,620px);min-height:0;max-height:none}
+  .hero-caption{right:13px;bottom:13px;left:13px;font-size:.78rem}
+  .hero-caption span:last-child{font-size:6px}
+}
+@media(max-width:390px){
+  .hero-copy h1{font-size:3.05rem}
+  .hero-under{gap:10px}
+  .availability{font-size:6.5px}
+  .hero-actions .btn{font-size:6.5px;padding-inline:9px}
+}
+
 </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <main class="wrap" id="main">
 <header class="topbar"><div class="nav-inner"><a class="wordmark" href="#home" aria-label="Shohan home">SHOHAN<span>.</span></a><nav class="nav" aria-label="Main navigation"><a href="#about">About</a><a href="#selected">Places &amp; Stories</a><a href="#archive">Archive</a><a href="#contact">Contact</a></nav><a class="nav-cta" href="mailto:shahariernayemshohan@gmail.com" target="_blank" rel="noopener noreferrer">Say hello</a></div></header>
-<section class="hero" id="home" aria-label="Introduction"><div class="hero-editorial"><div class="hero-copy"><span class="hero-eyebrow">A PERSONAL VISUAL JOURNAL</span><h1>Curious by<br><em>nature.</em></h1><p class="hero-image-bio">Drawn to new places and little details.</p></div><figure class="hero-visual"><div class="hero-image-frame"><img class="hero-image" src="./bakal-1.JPG" alt="Bakal photograph from Shohan’s personal archive" fetchpriority="high"></div><figcaption class="hero-caption"><span>Field notes · Personal archive</span><span>01 / Signature frame</span></figcaption></figure></div><div class="hero-under"><div class="availability"><span class="status-dot"></span>Based in Bangladesh <i>·</i> UTC +6</div><div class="hero-actions"><a class="btn" href="#selected">Explore places &amp; stories</a></div></div></section>
+<section class="hero" id="home" aria-label="Introduction"><div class="hero-editorial"><div class="hero-copy"><span class="hero-eyebrow">A PERSONAL VISUAL JOURNAL</span><h1>Curious by<br><em>nature.</em></h1><p class="hero-image-bio">Drawn to new places and little details.</p></div><div class="hero-under"><div class="availability"><span class="status-dot"></span>Based in Bangladesh <i>·</i> UTC +6</div><div class="hero-actions"><a class="btn" href="#selected">Explore places &amp; stories</a></div></div><figure class="hero-visual"><div class="hero-image-frame"><img class="hero-image" src="./bakal-1.JPG" alt="Bakal photograph from Shohan’s personal archive" fetchpriority="high"></div><figcaption class="hero-caption"><span>Field notes · Personal archive</span><span>01 / Signature frame</span></figcaption></figure></div></section>
 
 
 <section class="section philosophy-section" id="about"><div class="philosophy-sticky"><div class="section-kicker">01 — A personal perspective</div><h2>Stay curious.<br><em>Notice more.</em></h2><p class="philosophy-note">A way of seeing, not a finished point of view.</p></div><div class="philosophy-copy"><p class="philosophy-lead">I'm interested in how things work, but just as curious about everything beyond a screen.</p><p>I enjoy discovering new places, noticing small details and capturing moments through photography. Technology keeps me curious; travel broadens my perspective.</p><p>I'm still discovering what matters to me.</p><div class="interest-list"><div><span>01</span><b>Technology</b><small>Tools, ideas and what comes next</small></div><div><span>02</span><b>Travel</b><small>New landscapes and perspectives</small></div><div><span>03</span><b>Photography</b><small>Stories told through a frame</small></div><div><span>04</span><b>Growth</b><small>Curiosity and lifelong learning</small></div></div></div></section>
