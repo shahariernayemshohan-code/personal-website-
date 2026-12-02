@@ -533,3 +533,41 @@ header.topbar .nav a.active{
 @media(prefers-reduced-motion:reduce){
   header.topbar:after{animation:none!important}
 }
+
+
+/* Fit the glass dock to its navigation items — remove the oversized empty shell */
+header.topbar{
+  display:block!important;
+  width:fit-content!important;
+  max-width:calc(100vw - 32px)!important;
+  left:50%!important;
+  right:auto!important;
+  margin:0!important;
+}
+header.topbar .nav-inner{
+  display:flex!important;
+  width:max-content!important;
+  min-height:0!important;
+  margin:0!important;
+}
+header.topbar .nav{
+  display:flex!important;
+  width:max-content!important;
+  flex:0 0 auto!important;
+  justify-content:center!important;
+  gap:1px!important;
+}
+header.topbar .nav a{
+  flex:0 0 auto!important;
+  white-space:nowrap!important;
+}
+@media(max-width:760px){
+  header.topbar{
+    width:fit-content!important;
+    max-width:calc(100vw - 32px)!important;
+    padding:2px!important;
+  }
+  header.topbar .nav-inner,
+  header.topbar .nav{width:max-content!important}
+  header.topbar .nav a{padding-inline:7px!important;font-size:6.5px!important}
+}
