@@ -464,3 +464,72 @@ header.topbar,header.topbar.nav-hidden,header.topbar:focus-within{
   .topbar{width:calc(100% - 64px)!important}
   .nav a{font-size:6.5px!important}
 }
+
+
+/* Apple-inspired liquid-glass dock: genuinely compact, with restrained motion */
+header.topbar{
+  width:max-content!important;
+  max-width:calc(100% - 96px)!important;
+  padding:2px!important;
+  border:1px solid rgba(255,255,255,.2)!important;
+  border-radius:999px!important;
+  background:rgba(25,24,23,.56)!important;
+  box-shadow:0 8px 28px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.06)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(180%)!important;
+  backdrop-filter:blur(24px) saturate(180%)!important;
+  overflow:hidden!important;
+  isolation:isolate;
+}
+header.topbar:after{
+  content:"";
+  position:absolute;
+  inset:-80% -35%;
+  z-index:0;
+  pointer-events:none;
+  border-radius:inherit;
+  background:linear-gradient(112deg,transparent 34%,rgba(255,255,255,.025) 43%,rgba(255,255,255,.16) 49%,rgba(255,255,255,.035) 55%,transparent 65%);
+  transform:translateX(-65%) rotate(0deg);
+  animation:liquid-glass-sheen 8s cubic-bezier(.4,0,.2,1) infinite;
+}
+header.topbar .nav-inner{position:relative;z-index:1}
+header.topbar .nav{gap:1px!important}
+header.topbar .nav a{
+  min-height:28px!important;
+  padding:4px 9px!important;
+  font-size:7px!important;
+  letter-spacing:.045em!important;
+  border-radius:999px!important;
+}
+header.topbar .nav a:hover,
+header.topbar .nav a.active{
+  background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.055))!important;
+  border-color:rgba(255,255,255,.16)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 1px 5px rgba(0,0,0,.16)!important;
+}
+@keyframes liquid-glass-sheen{
+  0%,18%{transform:translateX(-72%)}
+  62%,100%{transform:translateX(72%)}
+}
+@media(max-width:760px){
+  header.topbar{
+    width:max-content!important;
+    max-width:calc(100% - 104px)!important;
+    bottom:calc(10px + env(safe-area-inset-bottom))!important;
+    padding:2px!important;
+  }
+  header.topbar .nav{width:auto!important;gap:0!important}
+  header.topbar .nav a{
+    flex:0 0 auto!important;
+    min-height:28px!important;
+    padding:4px 8px!important;
+    font-size:6.5px!important;
+    letter-spacing:.025em!important;
+  }
+}
+@media(max-width:390px){
+  header.topbar{max-width:calc(100% - 72px)!important}
+  header.topbar .nav a{padding-inline:6px!important;font-size:6px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  header.topbar:after{animation:none!important}
+}
