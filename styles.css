@@ -450,3 +450,17 @@ header.topbar,header.topbar.nav-hidden,header.topbar:focus-within{
   border-color:rgba(242,238,230,.22)!important;
   box-shadow:0 6px 22px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.12)!important
 }
+
+
+/* Smaller bottom navigation dock — tighter width and height */
+.topbar{padding:2px!important;max-width:calc(100% - 64px)!important}
+.nav{gap:0!important}
+.nav a{min-height:32px!important;padding:6px 10px!important;font-size:.54rem!important;letter-spacing:.06em!important}
+@media(max-width:760px){
+  .topbar{width:calc(100% - 76px)!important;max-width:310px!important;padding:2px!important}
+  .nav a{min-height:30px!important;padding:5px 2px!important;font-size:7px!important;letter-spacing:.015em!important}
+}
+@media(max-width:360px){
+  .topbar{width:calc(100% - 64px)!important}
+  .nav a{font-size:6.5px!important}
+}
