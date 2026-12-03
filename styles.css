@@ -649,8 +649,8 @@ header.topbar .nav a{
 }
 
 
-/* Map-reveal location mark beside the Bangladesh location label */
-.location-mark{
+/* Quiet wave-dot location animation */
+.location-mark.wave-dot{
   display:inline-grid;
   place-items:center;
   width:17px;
@@ -658,20 +658,24 @@ header.topbar .nav a{
   flex:0 0 17px;
   color:var(--walnut-light);
 }
-.location-mark svg{display:block;width:100%;height:100%;overflow:visible}
-.map-outline,.map-fold,.map-route{
+.wave-dot svg{display:block;width:100%;height:100%;overflow:visible}
+.wave-ring{
   fill:none;
   stroke:currentColor;
-  stroke-linecap:round;
-  stroke-linejoin:round;
+  stroke-width:1.15;
+  transform-box:fill-box;
+  transform-origin:center;
+  opacity:0;
+  animation:wave-expand 2.4s ease-out infinite;
 }
-.map-outline{stroke-width:1.15;stroke-dasharray:76;stroke-dashoffset:76;animation:map-draw 1.25s cubic-bezier(.2,.72,.24,1) .12s forwards}
-.map-fold{stroke-width:.9;opacity:.68;stroke-dasharray:20;stroke-dashoffset:20;animation:map-draw .65s ease .82s forwards}
-.map-route{stroke-width:1.25;stroke-dasharray:24;stroke-dashoffset:24;animation:map-draw .85s ease 1.15s forwards}
-.map-pin{fill:var(--walnut-light);transform-box:fill-box;transform-origin:center;opacity:0;animation:pin-reveal .45s ease 1.8s forwards}
-@keyframes map-draw{to{stroke-dashoffset:0}}
-@keyframes pin-reveal{0%{opacity:0;transform:scale(.25)}75%{opacity:1;transform:scale(1.2)}100%{opacity:1;transform:scale(1)}}
+.wave-ring-two{animation-delay:1.2s}
+.wave-core{fill:currentColor}
+@keyframes wave-expand{
+  0%{transform:scale(.55);opacity:.78}
+  75%{opacity:.18}
+  100%{transform:scale(2.65);opacity:0}
+}
 @media(prefers-reduced-motion:reduce){
-  .map-outline,.map-fold,.map-route{stroke-dashoffset:0;animation:none}
-  .map-pin{opacity:1;animation:none}
+  .wave-ring{animation:none;opacity:.22;transform:scale(1.8)}
+  .wave-ring-two{display:none}
 }
