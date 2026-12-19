@@ -241,3 +241,66 @@ footer a{color:var(--ink)}footer a:hover{color:var(--accent)}
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
  .reveal{opacity:1;transform:none}
 }
+
+
+/* V7 — deliberate mobile art direction and navigation */
+.menu-toggle{display:none}
+@media(max-width:700px){
+  .topbar{position:sticky;top:0;z-index:1000;background:rgba(238,233,223,.97);box-shadow:0 8px 24px rgba(30,48,40,.045)}
+  .nav-inner{position:relative;min-height:68px;display:grid;grid-template-columns:1fr 44px;gap:12px}
+  .wordmark{font-size:.78rem;letter-spacing:.26em}
+  .menu-toggle{display:flex;width:42px;height:42px;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1px solid rgba(30,48,40,.28);border-radius:50%;background:transparent;color:var(--ink);cursor:pointer}
+  .menu-toggle span{display:block;width:16px;height:1.5px;background:currentColor;transition:transform .22s,opacity .22s}
+  .menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(3.75px) rotate(45deg)}
+  .menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-3.75px) rotate(-45deg)}
+  .nav{position:absolute;top:calc(100% + 1px);right:calc(var(--gutter)*-1);left:calc(var(--gutter)*-1);display:none;flex-direction:column;align-items:stretch;gap:0;padding:8px var(--gutter) 18px;border-bottom:1px solid var(--line);background:var(--paper);box-shadow:0 18px 28px rgba(30,48,40,.08)}
+  .nav.is-open{display:flex}
+  .nav a{min-height:52px;justify-content:space-between;border-bottom:1px solid var(--line);font-size:.72rem;letter-spacing:.13em}
+  .nav a:last-child{border-bottom:0}
+  .nav a:after{display:none}
+  .nav-cta{display:none}
+  .hero{padding-top:8px;padding-bottom:36px}
+  .hero-editorial{gap:24px}
+  .hero-copy{padding-top:26px}
+  .hero-eyebrow{font-size:.61rem;letter-spacing:.18em}
+  .hero-copy h1{font-size:clamp(5rem,16vw,6.8rem);line-height:.73;letter-spacing:-.09em}
+  .hero-image-bio{max-width:290px;font-size:1.65rem;line-height:1.08}
+  .hero-visual{height:auto;aspect-ratio: .88;max-height:560px;margin:0 8px 0 0}
+  .hero-image-frame{inset:0 0 13px 13px}
+  .hero-image{object-position:center 38%}
+  .hero-visual:before{top:13px;right:13px}
+  .hero-caption{left:25px;right:12px;bottom:24px;flex-wrap:wrap;font-size:.52rem;letter-spacing:.11em}
+  .hero-under{align-items:center;flex-wrap:wrap;padding-top:5px}
+  .availability{font-size:.58rem;letter-spacing:.08em}
+  .btn{min-height:46px;padding-inline:15px;font-size:.58rem;letter-spacing:.08em}
+  .section{padding-block:76px}
+  .philosophy-section{padding-top:72px;padding-bottom:78px}
+  .philosophy-sticky h2{font-size:clamp(4rem,12.5vw,5.4rem)}
+  .philosophy-copy p{font-size:.9rem;line-height:1.85}
+  .philosophy-copy .philosophy-lead{font-size:1.95rem;line-height:1.08}
+  .interest-list>div{grid-template-columns:30px minmax(112px,.85fr) minmax(0,1.15fr);gap:10px;padding:16px 0}
+  .interest-list b{font-size:1.48rem}
+  .interest-list small{font-size:.72rem;line-height:1.45}
+  .selected-section{padding-top:82px;padding-bottom:84px}
+  .selected-section h2{max-width:12ch;font-size:clamp(3.8rem,12.8vw,5.25rem);line-height:.82}
+  .project-grid{gap:40px 16px}
+  .project-image,.project-offset .project-image,.project-offset-small .project-image{aspect-ratio:.78}
+  .project h3{font-size:clamp(1.8rem,6.5vw,2.45rem)}
+  .archive-section{padding-top:78px;padding-bottom:82px}
+  .archive-grid{gap:30px 15px}
+  .contact-section{padding-top:78px}
+  .contact-intro h2{font-size:clamp(4rem,13vw,5.6rem);line-height:.82}
+  .connect-grid{margin-top:38px}
+  .social{min-height:92px}
+}
+@media(max-width:390px){
+  .hero-copy h1{font-size:4.75rem}
+  .hero-visual{aspect-ratio:.82}
+  .hero-under{align-items:flex-start}
+  .interest-list>div{grid-template-columns:25px minmax(100px,.85fr) minmax(0,1.15fr);gap:8px}
+  .interest-list b{font-size:1.32rem}
+  .interest-list small{font-size:.66rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .menu-toggle span{transition:none}
+}
