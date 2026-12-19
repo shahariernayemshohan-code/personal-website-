@@ -4,13 +4,13 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const failures = [];
-const report = (message) => console.log(\`✓ \${message}\`);
+const report = (message) => console.log("✓ " + message);
 const fail = (message) => failures.push(message);
 const read = (file) => readFileSync(path.join(root, file), "utf8");
 
 for (const file of ["index.html", "styles.css", "script.js", "favicon.svg"]) {
-  if (existsSync(path.join(root, file))) report(\`Found \${file}\`);
-  else fail(\`Missing required file: \${file}\`);
+  if (existsSync(path.join(root, file))) report("Found " + file);
+  else fail("Missing required file: " + file);
 }
 
 const html = read("index.html");
@@ -18,25 +18,25 @@ const css = read("styles.css");
 
 const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
 const duplicateIds = ids.filter((id, index) => ids.indexOf(id) !== index);
-if (duplicateIds.length) fail(\`Duplicate HTML IDs: \${[...new Set(duplicateIds)].join(", ")}\`);
-else report(\`HTML IDs are unique (\${ids.length} found)\`);
+if (duplicateIds.length) fail("Duplicate HTML IDs: " + [...new Set(duplicateIds)].join(", "));
+else report("HTML IDs are unique (" + ids.length + " found)");
 
 const tags = [...html.matchAll(/<([a-z][\w:-]*)\b([^>]*)>/gi)];
 for (const [, tagName, attributes] of tags) {
   const names = [...attributes.matchAll(/(?:^|\s)([a-z_:][\w:.-]*)\s*=/gi)].map((match) => match[1].toLowerCase());
   const duplicates = names.filter((name, index) => names.indexOf(name) !== index);
-  if (duplicates.length) fail(\`Duplicate attribute on <\${tagName}>: \${[...new Set(duplicates)].join(", ")}\`);
+  if (duplicates.length) fail("Duplicate attribute on <" + tagName + ">: " + [...new Set(duplicates)].join(", "));
   if (tagName.toLowerCase() === "img" && !/\balt\s*=/.test(attributes)) {
-    fail(\`Image is missing alt text: \${attributes.slice(0, 100)}\`);
+    fail("Image is missing alt text: " + attributes.slice(0, 100));
   }
 }
-report(\`Checked \${tags.length} HTML elements for duplicate attributes and image alt text\`);
+report("Checked " + tags.length + " HTML elements for duplicate attributes and image alt text");
 
 const fragments = [...html.matchAll(/href=["']#([^"'#]+)["']/g)].map((match) => match[1]);
 for (const fragment of fragments) {
-  if (!ids.includes(fragment)) fail(\`Broken in-page link: #\${fragment}\`);
+  if (!ids.includes(fragment)) fail("Broken in-page link: #" + fragment);
 }
-report(\`Checked \${fragments.length} in-page links\`);
+report("Checked " + fragments.length + " in-page links");
 
 const localReferences = [...html.matchAll(/(?:src|href)=["']([^"'#]+)["']/gi)]
   .map((match) => match[1])
@@ -45,15 +45,15 @@ for (const reference of localReferences) {
   const clean = decodeURIComponent(reference.split(/[?#]/, 1)[0]);
   const target = path.resolve(root, clean);
   if (!target.startsWith(root + path.sep) && target !== root) {
-    fail(\`Local reference escapes project root: \${reference}\`);
+    fail("Local reference escapes project root: " + reference);
   } else if (!existsSync(target)) {
-    fail(\`Missing local asset: \${reference}\`);
+    fail("Missing local asset: " + reference);
   }
 }
-report(\`Checked \${localReferences.length} local asset references\`);
+report("Checked " + localReferences.length + " local asset references");
 
 for (const requiredId of ["main", "about", "selected", "archive", "contact", "photo-lightbox", "archive-count"]) {
-  if (!ids.includes(requiredId)) fail(\`Missing required page element: #\${requiredId}\`);
+  if (!ids.includes(requiredId)) fail("Missing required page element: #" + requiredId);
 }
 if (html.includes("IMG_3683.jpg")) report("Existing IMG_3683.jpg archive photo reference is preserved");
 
@@ -69,7 +69,7 @@ else report("CSS braces are balanced");
 
 if (failures.length) {
   console.error("\nQuality check failed:");
-  for (const failure of failures) console.error(\`- \${failure}\`);
+  for (const failure of failures) console.error("- " + failure);
   process.exitCode = 1;
 } else {
   console.log("\nAll site quality checks passed.");
